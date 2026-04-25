@@ -1,0 +1,52 @@
+\begin{table}[htbp]
+\centering
+\caption{The Effect of State NIL Laws on Team Outcomes}
+\label{tab:team_main}
+\small
+\begin{threeparttable}
+\begin{adjustbox}{max totalsize={\textwidth}{0.90\textheight},center}
+\begin{tabular}{lcccc}
+\toprule
+ & (1) & (2) & (3) & (4) \\
+ & Point Differential & Win \% & Recruiting Points & High-Star Share \\
+\midrule
+\multicolumn{5}{l}{\textit{Panel A: TWFE Binary}} \\[3pt]
+State NIL Law & $-0.354$ & $-0.006$ & $-4.246^{*}$ & $-0.008$ \\
+ & $(1.264)$ & $(0.028)$ & $(2.455)$ & $(0.010)$ \\[6pt]
+\multicolumn{5}{l}{\textit{Panel B: Callaway \& Sant'Anna Overall ATT}} \\[3pt]
+CS ATT & $0.836$ & $0.014$ & $-3.030$ & $-0.013$ \\
+ & $(1.920)$ & $(0.039)$ & $(4.575)$ & $(0.013)$ \\[6pt]
+\multicolumn{5}{l}{\textit{Panel C: CS Dynamic Effects (Event Study)}} \\[3pt]
+$e = -4$ & $-0.031$ & $-0.003$ & $4.946$ & $-0.006$ \\
+ & $(2.737)$ & $(0.063)$ & $(5.250)$ & $(0.024)$ \\[2pt]
+$e = -3$ & $-0.669$ & $0.015$ & $-5.483$ & $-0.016$ \\
+ & $(2.131)$ & $(0.047)$ & $(3.745)$ & $(0.024)$ \\[2pt]
+$e = -2$ & $1.626$ & $0.024$ & $-0.015$ & $-0.022$ \\
+ & $(1.322)$ & $(0.033)$ & $(2.873)$ & $(0.014)$ \\[2pt]
+$e = -1$ & $-1.830$ & $-0.045$ & $3.766$ & $0.032^{**}$ \\
+ & $(1.269)$ & $(0.032)$ & $(4.280)$ & $(0.015)$ \\[2pt]
+$e = 0$ (Adoption) & $-0.902$ & $-0.018$ & $-6.453$ & $-0.023$ \\
+ & $(1.343)$ & $(0.032)$ & $(4.742)$ & $(0.016)$ \\[2pt]
+$e = +1$ & $0.373$ & $0.020$ & $-5.083$ & $-0.019$ \\
+ & $(2.240)$ & $(0.044)$ & $(5.507)$ & $(0.017)$ \\[2pt]
+$e = +2$ & $1.810$ & $0.015$ & $5.330$ & $0.002$ \\
+ & $(2.854)$ & $(0.051)$ & $(7.824)$ & $(0.017)$ \\[2pt]
+$e = +3$ & $3.285$ & $0.063$ & $-5.213$ & $-0.008$ \\
+ & $(3.962)$ & $(0.070)$ & $(6.841)$ & $(0.028)$ \\[2pt]
+\midrule
+Team FE & Yes & Yes & Yes & Yes \\
+Year FE & Yes & Yes & Yes & Yes \\
+Cluster (Panel A) & State & State & State & State \\
+Control Group (B, C) & Never-treated & Never-treated & Never-treated & Never-treated \\
+Observations & 902 & 902 & 904 & 904 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item[] \begin{minipage}[t]{0.97\textwidth}
+\textit{Notes:} Each column is a separate outcome. Panel A: TWFE with team and year fixed effects; state-clustered standard errors. Panels B--C: Callaway--Sant'Anna (2021) estimates, never-treated control group. Panel B is the overall ATT; Panel C shows event-time effects ($e = -1$ omitted). Bootstrap standard errors (999 iterations) in parentheses. $^{*}p < 0.10$, $^{**}p < 0.05$, $^{***}p < 0.01$.
+\end{minipage}
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

@@ -1,0 +1,1276 @@
+\documentclass[12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{csquotes}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{placeins}
+\onehalfspacing
+
+\usepackage{indentfirst}
+\usepackage{parskip}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{1.5em}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\fancyhead[L]{\nouppercase{\rightmark}}
+\setlength{\headheight}{14.5pt}
+
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{bm}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{threeparttable}
+\usepackage{longtable}
+\usepackage{pdflscape}
+\usepackage{afterpage}
+\usepackage{adjustbox}
+
+\usepackage{siunitx}
+\sisetup{ detect-all, group-separator={,} }
+
+\usepackage{enumitem}
+\usepackage[titletoc,title]{appendix}
+\usepackage{xcolor}
+\usepackage{verbatim}
+\usepackage{url}
+
+\usepackage[authoryear,round]{natbib}
+
+\usepackage[ colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue
+    ]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\title{Asymmetric Regulation and Competitive Balance: Evidence from State NIL Laws in College Football}
+\author{Roman Shrestha}
+\date{\today}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{1in}
+
+    {\Large Vassar College\par}
+    \vspace{1in}
+
+    {\Huge \bfseries Asymmetric Regulation and Competitive Balance: Evidence
+    from State NIL Laws in College Football\par}
+    \vspace{0.75in}
+
+    {\Large Roman Shrestha\par}
+    \vspace{0.5in}
+  
+    \vfill
+    Senior Thesis \\
+    Advisor: Sarah Pearlman\\
+    Department of Economics\\
+    April 2026
+
+\end{titlepage}
+
+\pagenumbering{roman}
+
+
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+Following the NIL deregulation in 2021, states adopted their own NIL laws on a
+staggered timeline, and imposed heterogeneous restrictions on teams within their
+state. As teams from different states compete against each other, the asymmetric
+regulations among competing teams create a competitive advantage for less
+regulated teams. Existing studies focus on the 2021 NCAA interim NIL policy, but
+do not study the state-level heterogeneity effect. This paper examines how the
+variation in NIL regulations affects team competitiveness and conference-level
+competitive balance in NCAA Division I Football Bowl Subdivision (FBS). Using
+FBS teams' recruiting and performance data from 2018-2024, I exploit regulatory
+asymmetry by capturing the share of competing teams under state regulations. I
+find no statistically significant average effect of state NIL laws on team
+performance and recruiting outcomes, as the confidence intervals span both
+positive and negative effects. However, the effect of being exposed to state NIL
+law relative to competitor exposure is statistically significant. The teams
+under state NIL experience evidence of negative effects on win percentage and
+recruiting outcomes when only a few competitors are regulated. But this effect
+offsets when regulation is symmetric across the teams. When most competitors are
+exposed but the team is not, the recruiting quality is affected, potentially
+driven by negative conference spillovers. At the conference level, I find suggestive
+evidence of increased win concentration when NIL law exposure increases. These
+findings suggest that competitive harm may arise from regulatory asymmetry among
+competing teams, and not from the NIL regulation itself. NIL regulations at the
+conference level can help resolve the asymmetry problem and maintain competitive
+balance.
+
+\newpage
+
+
+\section*{Acknowledgments}
+\addcontentsline{toc}{section}{Acknowledgments}
+I am deeply grateful to my advisor, Sarah Pearlman, and to my professor and
+mentor, Qi Ge, for their invaluable guidance, support, and thoughtful feedback
+throughout this project. Their insights and encouragement were instrumental in
+shaping this research.
+
+\newpage
+
+
+\tableofcontents
+\listoftables
+\listoffigures
+
+\clearpage
+\pagenumbering{arabic}
+
+
+\section{Introduction}
+
+The Name, Image, Likeness (NIL) policy passed by the National Collegiate
+Athletic Association (NCAA) in 2021 lifted restrictions on college-athlete
+compensation from brand deals and sponsorships.\footnote{Replication code
+ available at \url{https://github.com/Romansth/nil-asymmetric-exposure}.} This is a significant policy
+shift, since now teams can offer lucrative NIL deals to recruit top athletes,
+especially in popular college sports leagues such as Division I Football and
+Basketball. Wealthy teams can exploit the NIL policy by investing heavily in NIL
+resources and recruiting more top recruits. This will lead to improved team
+performance for such wealthy teams, which would impact the league competitive
+balance. Leagues have the incentive to maintain competitive balance as it helps
+keep the game interesting, maintain viewership, and influence league
+revenue~\citep{Rottenberg1956, Eckard2001}. Existing studies have analyzed the
+impact of NIL on competitive balance, but they treat the NIL implementation as a
+single treatment~\citep{OwensRennhoffRoach2025, LiDerdenger2025,
+PittsEvans2025}. In reality, states implemented heterogeneous NIL regulations in
+a staggered timeline, which created regulatory asymmetry among competing teams.
+In 2021 itself, 16 states passed their NIL laws, and by 2024 this number rose to
+30 states.
+
+The relevant competitive market for college sports teams is their respective
+conferences. Conferences are fixed groups of teams from multiple states that
+play each other, share a recruiting territory, and compete for the same
+championships. When some teams in a conference face NIL deal restrictions (such
+as ban on gambling-related sponsorships) \citep{CzekanskiSiegrist2024}, while
+others do not, the unrestricted teams have a recruiting advantage over their
+direct competitors. In this paper, I study the within-conference differences
+that arise as a result of staggered adoption and cross-state NIL regulation
+variation. I find no statistically detectable effect of state NIL law on
+recruiting and performance outcomes when isolated. However, when conditional on
+NIL exposure of other competitors, I find suggestive evidence of a decline in
+recruiting and performance outcomes when the majority of teams in the conference
+are not exposed to state NIL laws. This effect is offset as the regulation
+becomes symmetric across the conference. When the team is not exposed but the
+majority of conference members are, there is a significant decline in the team's
+recruiting quality, likely due to negative conference spillovers. At the
+conference level, I find increasing performance concentration among top teams as
+more teams in the conference are exposed to state NIL regulation. The evidence
+is suggestive that competitive imbalance arises from regulatory asymmetry rather
+than from NIL policy itself.
+
+This paper develops a relative exposure framework to analyze competitive balance
+in an asymmetric regulatory environment. The framework is applicable to adjacent
+settings in competition policy where firms operate under regulatory asymmetries.
+
+
+\section{Related Literature}
+
+\subsection{Economic Theories of Competitive Balance}
+
+Earlier studies on the labor market in professional sports argue that
+deregulation shifts the distribution of economic rent without changing talent
+allocation or competitive balance. This idea was first introduced by
+\citet{Rottenberg1956} as the ``invariance proposition''. In this paper, he
+questions whether the reserve clause, which restricts the professional baseball
+labor market, is truly necessary to maintain competitive balance. He derives a
+theoretical framework to study how the labor market in professional baseball
+would change under the free market, using reasoning on marginal productivity,
+diminishing returns, and monopsony wage determination. Rottenberg finds that the
+talent allocation under the free market would remain identical to the reserve
+clause period. He claims that the only thing that would change is the economic
+rent shifting from team owners to the players.
+
+\citet{FortQuirk1995} provide empirical evidence to
+\citeauthor{Rottenberg1956}'s \citeyearpar{Rottenberg1956} theoretical
+predictions. The authors analyze league data from Major League Baseball (MLB),
+National Basketball Association (NBA), National Football League (NFL), and
+National Hockey League (NHL), ranging from 1901 to 1993, identifying treatments
+where the leagues underwent regulation change. They found no meaningful change
+in competitive balance following the regulations, and only the rent distribution
+was affected. This confirms the invariance proposition, and their empirical
+framework provides a consistent methodology to study labor market regulations
+across different sports.
+
+Meanwhile, \citet{MillsWinfree2018} introduce the idea of multichannel
+competition between sports teams. They suggest that under labor market
+restrictions in certain channels, teams find other channels to compete with each
+other to attract talent. Using college football as the example, they propose a
+recruit choice utility model, which athletes use to compare the utility they
+will get from choosing among the received offers. The athlete’s utility is
+defined by three components: direct payments, indirect investments in the form
+of facilities and coaches, and exogenous factors such as brand name. They argue
+that in the absence of player compensation, universities compete for talent
+through indirect investments, for example, hiring a better coach. Allowing
+athlete pay would just shift the competition from indirect investments to direct
+payments. Their findings suggest that invariance may fail when teams are
+competing across multiple channels, and the competitive outcomes depend on the
+market structure and the constraints. For example, according to their college
+football model, they suggest that a full restriction on athlete compensation
+would lead to big universities dominating recruiting. They argue that a partial
+restriction, with limits on player compensation, would allow small schools to
+effectively compete by targeting their resources to attract a few top athletes.
+
+If I apply these predictions to NIL, traditional models suggest that the
+competitive balance should not change following the deregulation of the college
+sports labor market. Meanwhile the newer framework suggested by
+\citet{MillsWinfree2018} argues that competitive balance could shift, but it
+would depend on the type of restrictions enforced.
+
+
+\subsection{Evidence from Professional Sports Labor Markets}
+
+This section revisits the invariance argument, using alternative measures and
+institutional settings. \citet{Eckard2001} challenges the insignificant results
+from previous studies, claiming that the static balance measures, such as HHI
+(Herfindahl--Hirschman Index), may have missed the change in competitive
+balance. He instead proposes dynamic measures, such as the year-to-year
+fluctuations in team standings, and argues that they help capture the dynamic
+changes in competitive balance better. For his empirical study, he uses data
+from Major League Baseball to study the effect of reserve clause removal. He
+tracks year-to-year changes in teams’ league standings, using them to calculate
+cumulative variance, along with other concentration measures such as HHI.
+Comparing the pre- and post-free-agency period team performances, he finds that
+the team positions changed more often and HHI of the MLB market decreased in the
+post-free-agency period. This reflects better parity between MLB teams. He also
+analyzes the attendance of MLB games and finds that a prolonged win streak by a
+team has diminishing marginal returns on game attendance. This finding implies
+that since the teams are focused on maximizing revenue, they are not
+incentivized to monopolize the league due to these diminishing returns. He
+concludes that free agency has led to improved competitive balance in MLB, which
+is similar to the pro-competitive argument of NIL.
+
+However, contrasting evidence is provided by \citeauthor{ReadSmithSkinner2021}'s
+\citeyearpar{ReadSmithSkinner2021} analysis of two rugby leagues that operate
+under different labor market restrictions. In the paper, the authors compare the
+competitive balance between the Australian National Rugby League (NRL), and the
+Open English Super League (SL). NRL is a regulated league with limits on player
+compensation and movement, while SL is a deregulated league with no such limits.
+Their data consists of final league positions for both leagues from past 20+
+seasons, which they use to measure the Standardized Herfindahl Index of
+Competitive Balance (HSIB) and the top-25 concentration ratio. They found that
+NRL was more balanced than SL. This finding implies that league regulations
+could lead to improved competition in a sports league.
+
+These two empirical studies show that the effect of labor market rules on
+competitive balance in professional sports is still uncertain.
+
+
+\subsection{Competitive Balance in College Sports}
+
+The institutional structure, regulatory environment, and labor market of college
+sports are different from those of professional sports. The NCAA, the governing
+body of collegiate sports, prioritizes amateurism in college sports and imposes
+restrictions on compensation and player mobility~\citep{Eckard1998,
+NCAAvAlston2021}. Similarly, college teams are often part of conferences, a
+group of teams that compete against each other in various sports, often grouped
+by geography or school size~\citep{HoustonGroothuisGuignet2025}.
+\citet{Eckard1998} tests the applicability of the invariance theorem in NCAA
+College Football. Specifically, Eckard evaluates how the NCAA eligibility and
+amateurism restrictions set in 1952 impacted competitive balance in college
+football. The paper uses variance decomposition of win percentage, HHI of
+conference championships, and autocorrelation of win percentages as key outcome
+variables. Eckard reveals that all measures indicate that competitive balance
+declined after 1952, and this imbalance intensified over time as NCAA rules
+became more stringent. This result contradicts the invariance proposition.
+
+\citet{HoustonGroothuisGuignet2025} model the effect of conference affiliation
+on player recruiting for NCAA FBS teams. They hypothesize that recruiting
+inequality is inherently present due to conference effects. To study this, the
+authors use FBS program data from 2014 to 2023, tracking the number of 5-star,
+4-star, and 3-star athletes each team recruits every year. They use a two-sided
+matching framework to estimate how athletes choose among offers. The results
+reveal that conference affiliation has a significant effect on recruiting
+outcomes, with teams belonging to large conferences like the Southeastern
+Conference (SEC) facing a significant recruiting advantage. Their finding
+provides the first systematic evidence that conference affiliation has an
+independent recruiting effect beyond individual program success. Together,
+\citet{Eckard1998} suggests that the invariance proposition fails in college
+sports, and \citet{HoustonGroothuisGuignet2025} find that conference-driven
+recruiting advantage is a key mechanism behind the observed imbalance.
+
+
+\subsection{Institutional Variation in NIL Regulations}
+
+\citet{CzekanskiSiegrist2024} conduct a qualitative analysis of state-level NIL
+regulations. They study NIL-related laws and executive orders from 30 states
+that had active state NIL regulations between August 2022 and May 2023. The
+analysis reveals that most state NIL laws reflect the federal NIL provisions,
+such as the right to earn NIL compensation. The key difference is that the state
+NIL laws come with additional restrictions. For example, 12 state regulations
+prohibit deals with specific industries (such as gambling), 19 states allow
+institutions to block deals that might pose a conflict of interest with the
+team, and 12 states require compensation that is not tied to performance. They
+establish that state-level regulations add a layer of restrictions on top of the
+federal regulations, and that these restrictions are heterogeneous by state. The
+insights \citet{CzekanskiSiegrist2024} provide through this paper are valuable
+for empirical research. This heterogeneity in state-level NIL regulations provides the key source of
+variation used in my empirical analysis.
+
+
+\subsection{Empirical Evidence on NIL and Recruiting}
+
+Recent NIL studies empirically test competing predictions from earlier
+frameworks about the invariance proposition vs multichannel competition.
+
+\citet{OwensRennhoffRoach2025} test whether NIL regulations from 2021 have
+impacted competitive balance in college football. Using NCAA Division I football
+recruiting data from 2021-2022, they construct a two-stage recruitment model
+with controls to isolate the impact of NIL value on an athlete’s commitment
+probability to a program. NIL value for a school is the average of the NIL
+agreement value of prior year football players from the school. The paper finds
+a positive and statistically significant impact of NIL value on commitment
+probability, which means a higher NIL value increases the chance that a recruit
+would accept the offer from a given school. In counterfactual scenarios, they
+test different NIL deals that small schools could offer that maximize parity,
+and find that small schools require 6x to 19x larger NIL pools, which is often
+infeasible. In the absence of any NIL payments, 83\% of smaller schools would
+gain recruiting quality, while 83\% of top programs would suffer from it. The
+authors conclude that NIL reinforces the dominance of top schools, but the
+effect is marginal and does not significantly impact competitive balance.
+
+\citet{LiDerdenger2025} also perform an empirical study using a recruit choice
+utility model to study the impact of NIL on college football recruiting. The
+data consists of over 13,000 recruits from 2018 to 2024, and the recruits are
+ranked as 5* (highest rank) to 3* (below 3* are not used in the study). They use
+an Ordinary Least Squares (OLS) regression model to estimate the relative
+probability of recruits choosing a top ranked school before and after NIL
+implementation. They also run a difference-in-differences analysis using
+international recruits, who are not eligible for NIL deals, as a control group
+to isolate the impact of NIL policy on college choice decisions. Based on the
+analysis, they find that 5*, lower-rated 4*, and 3* recruits increasingly choose
+schools with worse historical performance, while higher-rated 4* recruits are
+more likely to choose top ranked schools post-NIL. They reason that 5* recruits
+do not gain from going to a top school because their NFL draft probability is
+already high. So they maximize their utility by receiving higher NIL payments
+from a lower ranked school. Similarly, 3* and lower-rated 4* recruits follow the
+same trend to maximize their NIL payments. Meanwhile, higher-rated 4* recruits
+fill the spots vacated by 5* recruits in the top schools, and they do so to
+improve their NFL draft probability. Their finding suggests dispersion of talent
+from top schools to lower ranked schools post-NIL, which supports the
+pro-competitive argument of the NIL policy.
+
+
+Meanwhile, \citet{PittsEvans2025} perform analysis similar to
+\citet{LiDerdenger2025} and \citet{OwensRennhoffRoach2025}, but use recruiting
+points as the indicator for competitive balance in their empirical analysis. The
+key predictor variable they use is the NIL average assigned by On3~\citep{On3NIL}, which is
+the average NIL valuation based on future NFL prospects of the top 10 football
+players in a given college. To resolve endogeneity issues in player valuation,
+they use social media following as an instrument variable. Their model predicts
+that the NIL average value is a statistically significant predictor of
+recruiting points for the university. On average, a \$1000 increase in NIL
+average leads to a 0.11 to 0.26 recruiting point increase, which is economically
+small. A university would require a \$9000--\$21000 higher NIL average valuation
+just to move one spot up the 247 sports rankings. This number translates to
+millions of dollars in additional NIL funding, which is often not feasible for
+universities. The authors conclude that recruiting is only marginally boosted by
+NIL, and there is no evidence that NIL destabilizes competition. They view NIL
+only as a new market mechanism that colleges use to compete for talent, which
+supports the multichannel competition theory by \citet{MillsWinfree2018}.
+
+The studies above show mixed evidence on the potential impact of NIL on
+competitive balance in college sports. \citet{OwensRennhoffRoach2025} and
+\citet{PittsEvans2025} suggest that NIL has a marginal effect on competitive
+balance, while \citet{LiDerdenger2025} find that NIL can significantly improve
+this balance.
+
+
+\subsection{Econometric Framework}
+
+Following the implementation of the federal NIL law in 2021, many states adopted
+their own state-level policies at different times over the following years. The
+staggered implementation of state-level laws creates a quasi-experimental
+setting that can be used to study how the heterogeneity of NIL regulations can
+create a competitive imbalance. However, the use of the two-way fixed effects
+(TWFE) model in a staggered setting can lead to biased estimates of the
+coefficients. \citet{GoodmanBacon2021} investigates the cause of bias further in
+their paper. They decompose a TWFE estimator into three different comparisons:
+treated vs. never-treated, earlier vs. later treated (later as control group),
+and later treated vs. earlier treated (earlier as control group). They establish
+that the later treated vs. earlier treated (using the earlier group as control
+in the post-period) is the source of bias when treatment effects vary over time.
+Since the state NIL effects likely vary over time in my research context, the
+bias is directly relevant to my analysis.
+
+To address this issue, I adopt the \citet{CallawaySantAnna2021} (CS) estimator,
+which is designed for settings with staggered treatment adoption. Their approach
+estimates group-time average treatment effects (ATT) by comparing treated units
+only to appropriate control groups that have not yet received treatment, thus
+avoiding the use of already-treated units as controls. Use of this estimator
+allows for treatment effect heterogeneity across cohorts and over time, and
+provides a more reliable basis for causal inference in my setting. Using this
+method, I estimate the dynamic effects of NIL policy adoption on competitive
+balance across states.
+
+
+\subsection{Research Gap and Contribution}
+
+The existing studies in NIL, including \citet{OwensRennhoffRoach2025},
+\citet{LiDerdenger2025}, and \citet{PittsEvans2025}, share a common limitation:
+they treat NIL as a uniform treatment in 2021. This masks the heterogeneity in
+actual regulations the teams face due to state-level NIL law implementations. In
+2021, 16 states passed their own NIL laws, and the number of states rose to 30
+by 2024. As explained by \citet{CzekanskiSiegrist2024}, these state NIL laws
+often come with more restrictions. Colleges often compete in conferences, which
+are composed of teams from different states. For example, the SEC consists of 16
+college teams, located across 11 different states. When competing teams face
+different labor market restrictions, some teams can face a competitive
+disadvantage in recruiting. This is because recruiting competition is relative,
+and when teams face asymmetric competition in attracting recruits, talent
+distribution is uneven. While existing studies focus on the average effect of
+NIL on recruiting outcomes, they do not examine how differences in regulatory
+environments across competing teams within the same market shape equilibrium
+outcomes. 
+
+This paper addresses this gap by exploiting the staggered adoption of state NIL
+laws to study how cross-state heterogeneity in NIL regulations can shift the
+competitive balance in college football. I develop a framework that captures
+team-level competitiveness as well as conference-level balance as functions of
+exposure to state-regulated competitors. In contrast to prior research that uses
+school-level NIL proxies such as NIL valuations, this paper introduces measures
+of relative regulatory exposure. Specifically, I construct the
+\texttt{LOO\_LawShare} at the team level, and \texttt{LawShare} at the
+conference level, which captures the share of competing teams subject to
+state-level NIL restrictions. These measures allow me to identify the exposure
+to treated competitors, competitive spillovers, and general equilibrium effects
+arising from asymmetric regulation within conferences. My paper also contributes
+to the broader competition policy literature, as the findings apply to adjacent
+research work in markets involving firms competing under heterogeneous
+regulatory environments.
+
+Methodologically, the paper contributes by applying
+\citeauthor{CallawaySantAnna2021}'s \citeyearpar{CallawaySantAnna2021} estimator
+to account for staggered policy implementation and heterogeneous treatment
+effects. The standard two-way fixed effects can yield biased estimates in this
+staggered adoption setting, as shown by \citet{GoodmanBacon2021}. By estimating
+group-time average treatment effects using appropriate control groups, this
+approach provides a more credible identification of the dynamic impact of NIL
+regulations on competitive balance.
+
+
+\section{Institutional Background}
+
+
+\subsection{Institutional Timeline of NIL}
+
+Prior to 2021, the NCAA enforced strict amateurism rules, which prohibited
+student-athletes from earning any compensation for their Name, Image, Likeness
+(NIL). The benefit they receive from school was capped at the cost of full
+tuition, room, and board scholarships. However, this changed following the
+Supreme Court decision on \textit{NCAA v.\ Alston}~\citep{NCAAvAlston2021}, a
+class action filed by division 1 football and basketball players against
+the NCAA and 11 conferences, against the NCAA’s compensation rules. The court
+ruled that the NCAA’s actions were unlawful restraint of trade under Section 1
+of the Sherman Act. This legal shock weakened the NCAA’s stance on amateurism,
+which led the NCAA to pass the federal-level interim NIL policies on July 1,
+2021. The interim provision allowed student-athletes to earn compensation
+through sponsorships (but not direct-payments from schools), without the loss of
+eligibility or scholarship. States started passing their own NIL legislation
+starting 2021, which were more restrictive than the federal policies. While each
+state’s regulations were different, the common themes were: restrictions on
+deals with certain industries (such as gambling), conflict of interest clauses
+that favored the teams, and a ban on performance-related compensation, as
+highlighted by \citet{CzekanskiSiegrist2024}. These restrictions led to
+heterogeneity in regulations across competing teams, which changed as more
+states passed state laws over time, as seen in \Cref{tab:treatment_timeline}.
+
+
+\subsection{Conference Structure and Recruiting}
+
+Conferences are closed groups of college teams that compete against each
+other~\citep{HoustonGroothuisGuignet2025}. They are often formed by geographical
+proximity, or team competitiveness. Conferences
+define the relevant competitive market as they also have a shared recruiting
+pool, where they compete to recruit talent. When policies such as state-level
+NIL regulations affect only certain members of the conference, it can lead to
+competitive imbalance within the conference.
+
+\citet{MillsWinfree2018} explain the athlete-recruiting process. First, a team
+scout finds potential athletes, and the team sends offers to them. Top recruits
+often receive offers from multiple teams. The recruits compare offers across
+schools, considering factors like program quality, development, NFL draft
+prospects, and post-2021 NIL opportunities as well. Because recruits choose
+among competing offers, their decision is based on the relative attractiveness
+of each program. NIL regulations affect both the preference and the set of
+feasible offers each program can make. As a result, differences in regulations
+can translate into differences in recruiting outcomes.
+
+\subsection{Variations in NIL Regulations and Empirical Settings}
+
+State-level regulations are adopted at different times, which creates a
+staggered variation in the regulatory environment across teams in a conference.
+As a result, programs in the same conference may face different constraints at
+any given point in time. This creates a within-conference variation, where some
+teams operate under more restrictive NIL rules than their direct competitors. 
+This setting provides a natural framework to study the competitive effects under
+heterogeneity of regulations. The difference in NIL constraint can alter the
+attractiveness of competing programs, potentially affecting recruiting outcomes
+and eventually competitive balance.
+
+\input{results/step4/table3_treatment_timeline.tex}
+
+\FloatBarrier
+
+\section{Data}
+
+\subsection{Data Sources and Sample Construction}
+
+The analysis uses a panel of NCAA FBS football teams from 2018 to 2024. I
+collect data on team performance and recruitment outcomes for these teams. The
+recruitment data comes from 247Sports~\citep{Sports247}, a website that tracks
+sports statistics for college football. Each observation in the recruitment dataset
+represents a college football team's recruitment success for the given
+year-season. This is indicated by the total commitments they receive, the
+average rating of the recruits, a point system assigned by 247Sports,
+and the total number of
+5-star, 4-star, and 3-star players in the recruitment year. Data on team
+performance is obtained from Sports Reference~\citep{SportsReference}, a website
+that tracks performance outcomes for college football teams. This dataset includes
+team-season performance metrics such as number of wins and losses per season,
+points scored per game, and points conceded per game.
+
+The data obtained on team performance and recruitment outcomes are filtered to
+ensure the observations include only the FBS teams. The sample is restricted to
+2018--2024. Next, irrelevant columns are dropped, and conference and school
+names are standardized across datasets. For teams that appear in both Pacific-12
+(PAC-12) and independent conferences in 2024 (after PAC-12 dissolved), the
+PAC-12 row is dropped and the independent row is kept.
+I merge these sources using a left join on the recruitment dataset with
+performance data. Once the combined panel is formed, I derive variables that will be
+useful in my analysis. These include variables such as
+$\text{pts\_diff}$ (points per game $-$ opponents points per game),
+$\text{post\_nil}$ ($=1$ if year $\geq 2021$), $\text{covid\_season}$ ($=1$ if
+year $= 2020$), team's state.
+The next step is to construct the team-level treatment variables. I use the NIL
+law database from NIL Network~\citep{NILNetwork} to assign NIL treatments to each
+state. The variables include $\text{law\_effective}$ (state NIL law effective
+dates), and $\text{StateLawActive}$ (binary indicator if the state has an active
+NIL law in a given year).
+
+For conference-level analysis, I aggregate the team-level panel at the
+conference-year level. Then I create treatment variables for each
+conference-year such as $\text{LawShare}$ (fraction of teams in the conference
+under state NIL law that year). Finally, I derive measures of competitive
+balance. On the conference level, the metrics include HHI and Noll--Scully of
+within-conference win percentage. \Cref{tab:variable_definitions} summarizes the
+outcome, treatment, and competitive balance variables used throughout the
+analysis.
+
+To test pre-treatment balance across adoption cohorts, I divide the sample into
+three cohorts: Early, Late, and Never Treated. The early treated cohort includes
+teams that are based in the states that implemented state-level NIL laws in the
+same year when the federal NIL regulations went into effect, i.e., 2021. Teams
+that are in the late treated cohort belong to states that implemented NIL
+regulations after 2021. The never treated cohort includes teams in states that
+have not yet implemented any state NIL laws. 
+
+
+\begin{table}[htbp]
+\centering
+\caption{Variable Definitions}
+\label{tab:variable_definitions}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.32\textwidth} X}
+\toprule
+Variable & Definition \\
+\midrule
+\multicolumn{2}{l}{\textit{Outcome Variables --- Performance}} \\
+\addlinespace
+\textbf{Point Differential} (\texttt{pts\_diff}) & Average difference between a
+team's points scored and opponent's points scored per game in a season. \\
+\addlinespace
+\textbf{Win-Loss Percentage} (\texttt{win\_loss\_pct}) & Team's win-loss
+percentage for the season. \\
+\midrule
+\multicolumn{2}{l}{\textit{Outcome Variables --- Recruitment}} \\
+\addlinespace
+\textbf{Recruiting Points} (\texttt{points}) & 247Sports composite team
+recruiting score for the season. \\
+\addlinespace
+\textbf{Average Recruit Rating} (\texttt{avg\_rating}) & Average star rating of
+all recruits in the recruiting class. \\
+\addlinespace
+\textbf{High-Star Share} (\texttt{high\_star\_share}) & Fraction of recruits who
+are rated 4 or 5 stars. \\
+\midrule
+\multicolumn{2}{l}{\textit{Treatment Variables --- Team-Level}} \\
+\addlinespace
+\textbf{State NIL Law} (\texttt{StateLawActive}) & Binary indicator equal to 1
+if the team's state has an active NIL law in the given season. \\
+\addlinespace
+\textbf{Peer NIL Law Share} (\texttt{LOO\_LawShare}) & Leave-one-out share of
+conference peers with an active state NIL law. For team $i$ in conference $c$ at
+time $t$, computed as the fraction of \emph{other} teams in conference $c$ with
+an active state NIL law, excluding team $i$ itself. Undefined for independent
+teams. \\
+\addlinespace
+\textbf{High Peer Exposure} (\texttt{HighPeerExposure}) & Binary indicator equal
+to 1 if \texttt{LOO\_LawShare} exceeds 0.5, i.e., more than half of conference
+peers have an active state NIL law. \\
+\midrule
+\multicolumn{2}{l}{\textit{Treatment Variables --- Conference-Level}} \\
+\addlinespace
+\textbf{NIL Law Share} (\texttt{LawShare}) & Fraction of teams in a conference
+with an active state NIL law in a given season. \\
+\midrule
+\multicolumn{2}{l}{\textit{Conference-Level Competitive Balance Measures}} \\
+\addlinespace
+\textbf{Win \% HHI} (\texttt{cb\_hhi\_confwinpct}) & Herfindahl--Hirschman Index
+of team win percentages within a conference. Ranges from 0 to 10,000, where
+higher values indicate greater concentration of wins among fewer teams. \\
+\addlinespace
+\textbf{Noll--Scully Ratio} (\texttt{cb\_nollscully\_confwinpct}) & Ratio of the
+actual standard deviation of win percentages to the idealized standard deviation
+under perfect competitive balance. Values above 1 indicate competitive
+imbalance. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+
+\subsection{Summary Statistics}
+
+\Cref{tab:summary_stats} reports the summary statistics on the panel data. The
+sample consists of 904 observations consisting of 133 FBS teams, where each row
+is a team-year observation. I have statistics on performance, recruitment, and
+treatment variables over the full sample, pre-NIL and post-NIL periods. The full
+sample period ranges from 2018-2024, and includes all the data I have available
+for analysis. The pre-NIL period ranges from 2018-2020 when there were no
+NIL-related regulations active. The post-NIL period ranges from 2021-2024, and
+includes data from periods after the interim federal NIL regulation went into
+effect. The number of observations slightly varies across variables due to data
+availability differences.
+
+\input{results/step4/table1_summary_stats.tex}
+
+\FloatBarrier
+
+In performance variables, which include point differential, win percentage,
+points per game, and opponents points per game, I see that the observations
+remain relatively stable across the pre- and post-NIL periods. This suggests
+that the NIL changes did not immediately transfer into better outcomes.
+Similarly, I observe a few key patterns in recruitment variables. The recruiting points
+decrease on average in the post-NIL period, the total commits decrease and is
+statistically significant, the average recruit rating increases and is
+statistically significant, while the high-star share remains unchanged. This
+suggests that the teams are recruiting fewer players but have a higher average
+quality post-NIL.
+These patterns suggest that while average performance remains stable, 
+ there are substantial changes in recruiting outcomes in the post-NIL period. Importantly,
+these aggregate patterns hide meaningful variation in NIL policy across states.
+This variation motivates my empirical strategy, which exploits the staggered
+implementation of state-level NIL laws to examine how policy exposure affects
+team outcomes and allocation of talent across programs.
+
+
+\subsection{Pre-Treatment Balance}
+
+\Cref{tab:balance} reports the pre-treatment balance across three adoption
+cohorts: Early adoption (2021), Late adoption (2022+), and Never-treated. Note
+that the Max $|\Delta|$ is the largest pairwise normalized difference.
+
+\input{results/step4/table2_balance.tex}
+
+\FloatBarrier
+
+In the table, I observe a broad balance across most variables. Most of the F-test
+p-values are not significant and the means are similar. This suggests that there
+are no significant differences across groups pre-treatment. The exception is
+high-star share, where I see some pre-existing differences in talent
+compositions. However, these differences reflect level differences rather than
+differential trends. The empirical strategy accounts for such heterogeneity by
+including team and year fixed effects, which ensures that the identification is
+driven by within-team changes over time.
+The pre-treatment balance table supports the research design and
+motivates the use of a difference-in-differences framework that exploits the
+variations in the timing of state NIL law adoption.
+
+
+\subsection{Goodman-Bacon Decomposition}
+
+The TWFE estimates can be biased because NIL laws have staggered adoption across
+states. So, I decompose the estimator using the Goodman-Bacon approach.
+\Cref{fig:goodman_bacon} and \Cref{tab:staggered_did} present the
+difference-in-differences (DiD) estimates for point differential and their
+associated weights for treated vs. never-treated and early vs. late-treated
+comparisons. The decomposition shows variation in the estimates, with both
+positive and negative effects across comparisons. This suggests heterogeneity in
+treatment effects. \Cref{tab:staggered_did} reports that the estimates are of
+different signs across comparisons. A substantial share of the identifying
+variation (71.8\%) comes from early vs. late comparisons, while only 28.2\% of
+the variation comes from the treated vs. never-treated group. As a result, the
+TWFE estimate seems to be largely driven by early vs. late comparisons, which
+are known to introduce bias under the staggered treatment timing.
+This finding motivates the use of the \citet{CallawaySantAnna2021} estimator,
+which provides consistent estimates of the average treatment effect on the
+treated in such settings.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{results/step4/figure4_goodman_bacon.png}
+    \caption{Goodman-Bacon Decomposition of TWFE Estimator}
+    \label{fig:goodman_bacon}
+\end{figure}
+
+\FloatBarrier
+
+\input{results/step4/table9_staggered_did.tex}
+
+\FloatBarrier
+
+
+\section{Empirical Strategy}
+
+I exploit the staggered adoption of state-level NIL laws to identify the effect
+of these regulations on team-level competitiveness and within-conference
+competitive balance in NCAA Division I (FBS) football. The key identifying
+assumption is the parallel trends assumption. In the absence of state NIL laws,
+I assume that the treated football programs (those in states with NIL laws) and
+the untreated football programs would follow a similar trajectory for the
+outcome measures.
+
+The variation comes from states implementing state NIL laws at different times.
+In 2021, only 66 of the teams were operating under state NIL laws. However, by
+the end of 2024, 111 out of the 133 FBS teams in the sample operated under state
+NIL law (\Cref{tab:treatment_timeline}). This staggered rollout, along with the
+fact that NCAA FBS programs are distributed across 50 states, gives me
+substantial variation to study the impact of these state-level laws at both the
+team and conference level.
+
+
+\subsection{Model Specification}
+
+\subsubsection{Team-Level Models}
+
+\paragraph{Binary State NIL Law DiD.}
+
+\[
+Y_{i,t} = \alpha_i + \lambda_t + \beta \cdot \text{StateLawActive}_{s(i),t} + \varepsilon_{i,t},
+\]
+
+where $Y_{i,t}$ is the outcome for team $i$ in season $t$, $\alpha_i$ are team
+fixed effects, $\lambda_t$ are year fixed effects, and
+$\text{StateLawActive}_{s(i),t}$ is an indicator that is 1 if team $i$'s state
+had an active NIL law during season $t$.
+
+$\beta$ estimates the change in outcome when the team is exposed to an active
+state NIL law. If the beta is negative, it would indicate that the team's
+outcome variable (recruiting, performance) is affected negatively when the
+team is exposed to an active state NIL law. 
+
+
+\paragraph{Spillover Effects: Leave-One-Out Conference Exposure.}
+
+To test whether a team's outcomes also depend on NIL law exposure of its
+conference rivals, I estimate:
+
+\begin{equation}
+\begin{aligned}
+Y_{i,t} = \alpha_i + \lambda_t &+ \beta_1 \text{StateLawActive}_{s(i),t} + \beta_2 \text{HighPeerExposure}_{i,c,t} \\
+&+ \beta_3 (\text{StateLawActive}_{s(i),t} \times \text{HighPeerExposure}_{i,c,t}) + \varepsilon_{i,t}.
+\end{aligned}
+\label{eq:spillover_interaction}
+\end{equation}
+
+Here $\text{HighPeerExposure}_{i,c,t} = \mathbf{1}[\text{LOO\_LawShare}_{i,c,t}
+> 0.5]$ is a binary indicator equal to one when a majority of conference peers
+are under a state NIL law. The interaction coefficient
+$\beta_1$ captures the effect of being under a state NIL law when the majority
+of competitors are not treated. $\beta_2$ captures the effect of competing in a
+high peer-exposure environment for untreated teams. $\beta_3$ captures the
+additional effect of being treated when the majority of competitors are also
+treated. A negative coefficient would mean that the effect of the interaction on
+team's outcome is negative. 
+
+
+\paragraph{Event Study.}
+
+The event study estimates the dynamic treatment effects relative to the year of
+state NIL law adoption.
+
+$$Y_{i,t} = \alpha_i + \lambda_t + \sum_{k \in \{-4, -3, -2, 0, +1, +2, +3\}}
+\delta_k \cdot \mathbf{1}[\text{RelTime}_{i,t} = k] + \varepsilon_{i,t},$$
+
+where $k$ is the relative time indicator, $k=-1$ is the omitted category, and
+$\delta_k$ represents the average difference in outcomes between treated and
+control units $k$ periods before/after adoption.
+
+The pre-treatment coefficients ($k<0$) are relevant for the parallel trends
+test. If these coefficients are close to zero and insignificant, they support
+the parallel trends assumption. The post-treatment coefficients help me assess
+the treatment effects over time.
+
+
+\subsubsection{Conference-Level Models}
+
+\paragraph{Conference-Level LawShare.}
+
+\begin{equation}
+\text{CB}_{c,t} = \gamma_c + \lambda_t + \beta \cdot \text{LawShare}_{c,t} + u_{c,t},
+\label{eq:lawshare}
+\end{equation}
+
+where $\text{CB}_{c,t}$ is the conference-level competitive balance measure for
+conference $c$ in season $t$, $\gamma_c$ are conference fixed effects,
+$\lambda_t$ are year fixed effects, and $\text{LawShare}_{c,t}$ is the share of
+teams in the conference $c$ with an active state NIL law in season $t$.
+
+$\beta$ captures how competitive balance changes as NIL law exposure increases
+within the conference. A positive coefficient would suggest declining
+competitive balance in the conference as $\text{LawShare}_{c,t}$ increases. 
+
+
+\subsubsection{Fixed Effects and Clustering}
+
+The team-level models use team fixed effects (FE) and year fixed effects. The
+team FE absorbs time-invariant team characteristics like team's location, team's
+prestige, etc. The year FE absorbs common shocks such as NCAA rule changes,
+COVID, etc. The standard errors in team-level models are clustered at the state
+level since the treatment varies at the state level and the teams in the same
+state share the same exposure. This results in 45 clusters in team-level models
+(number of states with FBS teams).
+
+The conference-level models use conference fixed effects and year fixed effects.
+The conference fixed effects absorb time-invariant characteristics such as
+historical reputation, geographical factors, baseline revenue structure, etc.
+The standard errors are clustered at conference level, which results in 10
+clusters in the conference-level models.
+
+
+\subsection{Threats to Identification}
+
+
+\subsubsection{Parallel Trends}
+
+I assume that in the absence of the treatment, treated and untreated teams would
+have followed the outcome trajectory. This assumption helps me isolate the
+impact of treatment. However, if my parallel trends fail, I am unable to
+reliably isolate the effect of state NIL law on my outcome variables.
+
+
+\subsubsection{Staggered Treatment Timing}
+
+The two-way fixed effects estimator can be biased due to staggered timing. This
+happens when the comparisons are dominated by early vs. late treated groups,
+instead of treated vs. never-treated groups in a staggered DiD setting. I
+estimate the coefficients in my baseline model using the Callaway \& Sant'Anna
+estimator, which is robust to staggered treatment. I also re-run the regression
+using the not-yet-treated group as a control.
+
+
+\subsubsection{COVID 2020 Season}
+
+The 2020 season had a shortened schedule, opt-outs, and disrupted recruiting. I
+check for robustness by excluding the 2020 season.
+
+
+\subsubsection{Anticipation Effects}
+
+College teams could have adjusted their recruiting behavior before the actual
+treatment in response to upcoming policy changes. I check for one period of
+anticipation in the robustness section to account for this possibility.
+
+
+\subsubsection{Conference-Level Inference}
+
+Conference-level data contains only 70 observations, and with 10 conference
+clusters, the statistical power is low, and the standard errors are unreliable.
+To address this, I report wild cluster bootstrap p-values, which provide more
+reliable inference under few clusters.
+
+Similarly, the competitive balance measures such as HHI and Noll--Scully are
+volatile when conference size is small. I perform a robustness check by
+restricting the sample to only include conferences with at least six teams
+present in every season between 2018 and 2024.
+
+
+\section{Results}
+
+
+\subsection{Main Results}
+
+\Cref{tab:team_main} presents the estimates for the effect of state NIL laws on
+team outcomes using TWFE and Callaway \& Sant'Anna estimators.
+
+\input{results/step4/table4_team_main.tex}
+
+\FloatBarrier
+
+In Panel A, I estimate the effect of state NIL law on performance and recruiting
+outcomes using two-way fixed effects. The coefficients for state NIL law
+indicator are significant on recruiting points at the 10\% level. Specifically,
+the recruiting points decrease by 4.2 points on average when teams operate under
+a state NIL law. The coefficient on high-star share is also negative but
+marginal and insignificant. The estimates for performance outcomes are negative
+and not statistically significant. However, the TWFE estimates from Panel A can
+be biased under staggered adoption due to heterogeneous treatment timing and
+negative weighting. For this reason, my preferred estimator is the Callaway \&
+Sant'Anna estimator.
+
+Panel B shows that the average treatment effects of state NIL law on all
+performance and recruiting outcomes are insignificant. The signs of the
+estimates for performance outcomes are reversed, which shows meaningful evidence
+of TWFE bias in Panel A regressions. The high standard errors suggest low
+statistical power of the models. These results suggest that state NIL laws do
+not have a statistically significant average effect on team performance and
+recruiting quality.
+
+The absence of significant pre-trend coefficients in Panel C is consistent with
+the parallel trends assumption, with one exception. The high-star share at
+$e=-1$ is statistically significant and positive. Since this is a threat to my
+identification assumption, I will treat coefficients on high-star share as only
+descriptive and not causal. The estimates for state NIL law during the
+post-adoption period are insignificant, and follow no clear trend.
+
+Together, I find that TWFE estimates are not reliable for interpretation, and
+Callaway \& Sant'Anna ATT estimates are not statistically significant enough to
+distinguish the effect of treatment from zero. The 95\% confidence interval for
+point differential ranges from approximately -2.93 to 4.60, for win percentage
+approximately -0.062 to 0.090, and for recruiting approximately -11.99 to 5.93
+(\Cref{tab:team_main}, Panel B). This shows that the estimates are consistent
+with a range of effect sizes in either direction.
+
+
+\subsection{Spillover Effects}
+
+\Cref{tab:heterogeneous} presents estimates of spillover effects using
+leave-one-out conference NIL law exposure. Unlike the conference-level
+regressions, this specification operates at the team level and separates a
+team's own treatment effect from the competitive environment created by
+conference rivals' NIL exposure.
+
+\input{results/step4/table5_heterogeneous.tex}
+
+\FloatBarrier
+
+In Panel A, I observe that the coefficients of state NIL law remain
+insignificant, consistent with the baseline results from \Cref{tab:team_main}.
+The effect of peer NIL law share on outcomes is mostly insignificant, except for
+the coefficient on high-star share, which is significant at the 10\% level.
+However, as noted in \Cref{tab:team_main}, high-star share violates the
+pre-trend assumption, so I exclude it from the case-by-case interpretation below
+and treat any estimates as descriptive throughout. The specifications in Panel A
+show no evidence that peer NIL law share shapes recruiting or performance
+variables.
+
+Panel B of \Cref{tab:heterogeneous} interacts \texttt{StateLawActive} with an
+indicator for high peer exposure. When the team is exposed to state NIL law, but
+the majority of its competitors are not, estimates on win percentage and
+recruiting points are negative and statistically significant. Specifically, this
+exposure mix results in a 7.5 percentage point decline in win percentage and a
+10.5 point decline in recruiting points. When a team has no exposure to state
+NIL law, but the majority of its competitors are, this results in a 10.5 point
+decline in recruiting points, and the result is significant at the 1\% level.
+Likewise, the effect of a team being under state NIL and competitors having a
+high peer exposure is statistically significant for win percentage, and the
+estimate is close to zero. This suggests that when the team is exposed to state
+NIL law and the majority of the competitors are as well, the effect disappears,
+especially for win percentage.
+
+There are a few issues with this specification. First, the low peer-exposure
+group is dominated by early-adopting teams, which makes it difficult to clearly
+separate the effect of NIL-exposure on the estimates. Second, the large
+magnitudes of estimates for recruiting points and win percentage are unlikely in
+a real-case scenario, and may reflect a combination of sampling variability and
+unmodeled heterogeneity across early-adopting states. I, therefore, treat the
+estimates from \Cref{tab:heterogeneous} as descriptive estimates rather than
+precise causal effects.
+
+
+\subsection{Event Study Results}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{results/step4/figure3_event_study.png}
+    \caption{Event Study: Dynamic Treatment Effects of State NIL Laws}
+    \label{fig:event_study}
+\end{figure}
+
+\FloatBarrier
+
+\Cref{fig:event_study} presents the event study results. The F-tests from Point
+differential (F=0.59, p=0.620), Win \% (F=0.63, p=0.599), Recruiting Points
+(F=0.27, p=0.848), and High-Star Share (F=1.35, p=0.258) show non-significant
+pre-trends with coefficients near zero. This supports the parallel trends
+assumption for these outcomes. For performance outcomes (point differential and
+win \%), I observe an upward trajectory in the post NIL period over time. The
+post-treatment patterns for recruiting outcomes are noisy and do not show
+any directional trends.
+
+
+\subsection{Conference-Level Results}
+
+\input{results/step4/table6_conference.tex}
+
+\FloatBarrier
+
+\Cref{tab:conference} presents the estimates of NIL Law Share (share of teams in
+conference under active state NIL law) on win percentage HHI and Noll--Scully.
+The standard errors are clustered at the conference level. However, due to only
+ten clusters present, cluster robust standard errors may be unreliable.
+So, I rely on wild cluster bootstrap to help with inference. The
+estimates indicate that a 10-percentage-point increase in share of teams under
+NIL law in the conference is associated with a 33.8-point HHI increase, which
+suggests more concentration of wins among the top teams. This result is
+significant at the 10\% level. Similarly, the estimates for Noll--Scully are
+positive (suggesting increasing inequality in the conference), but not
+significant.
+Given small sample size and only 10 clusters, the results suggest descriptive
+evidence that competitive balance in conferences deteriorates as more conference
+members operate under state NIL laws.
+
+\section{Robustness Checks}
+
+\subsection{Placebo Tests}
+
+\Cref{tab:placebo} reports the findings from the placebo test, which shifts the
+state NIL treatments to two years before the actual enactment.
+
+\input{results/step4/table7_placebo.tex}
+
+\FloatBarrier
+
+The results from the placebo test help me assess the parallel trends assumption
+by estimating the treatment effect on a restricted pre-NIL sample from
+2018 to 2020. I find that the coefficients on both recruiting and performance
+outcomes are statistically insignificant and close to zero. The results show no
+evidence of pre-treatment effects, support my parallel trends assumption, and
+strengthen the credibility of my TWFE and CS estimates. 
+
+
+\subsection{Alternative Specifications}
+
+Panel A from \Cref{tab:robustness} presents estimates of main treatment effects
+at the team level from \Cref{tab:team_main} across four different
+specifications: base specification, no COVID year, not-yet treated control, and
+one year anticipation effects. Panel B presents conference-level estimates from
+\Cref{tab:conference} across base, no COVID, and conferences with minimum six
+teams case.
+
+\input{results/step4/table8_robustness.tex}
+
+\FloatBarrier
+
+In Panel A, estimates for CS ATT of state NIL law on both performance and
+recruiting outcomes are insignificant across all alternative specifications.
+This finding is consistent with the base case scenario.
+
+Panel B presents conference-level models that find that win-percentage HHI
+remains statistically significant across base, years excluding COVID, and
+conferences with minimum six teams specifications. Likewise, the win percentage
+Noll--Scully remains insignificant across all specifications. HHI being robust
+across all specifications strengthens the reliability of the competitive balance
+results from my base specification.
+
+The results support that the estimates from my base specifications are not
+driven by specification choice, both in team-level and conference-level models.
+I tested the key threats to identification directly, and the estimates remain
+robust across these checks.
+
+
+\subsection{Callaway \& Sant'Anna Robustness}
+
+
+\Cref{tab:callaway_santanna} presents the Callaway \& Sant'Anna estimator
+results under different control groups: Panel A uses never-treated control
+group, while Panel B uses not-yet-treated control group. 
+
+\input{results/step4/table10_callaway_santanna.tex}
+
+\FloatBarrier
+
+The coefficients of CS ATT on both performance and recruiting
+outcomes are identical under both specifications, which indicates that treatment
+timing is not correlated with selection into the comparison group. This suggests
+that my estimates are insensitive to control group choice, and not driven by a
+small sample of never-treated units, nor by a particular composition of the
+comparison group.
+This consistency across the control group choices supports the validity of the
+CS estimates reported in \Cref{tab:team_main}.
+
+
+\section{Discussion}
+
+Estimates from Panel B of \Cref{tab:team_main} show the null average effect of
+state NIL law on recruiting and performance outcomes. The coefficients suggest
+that the staggered treatment of state NIL regulations does not shift the average
+competitive outcomes. This is the baseline finding of the paper, which is
+consistent with but does not confirm \citeauthor{Rottenberg1956}'s invariance
+proposition and \citet{FortQuirk1995}'s results. Invariance cannot be confirmed
+because the confidence intervals span roughly -2.9 to +4.6 points (point
+differential), -6.2 to +9.0 percentage points (win percentage), and -12.0 to
++5.9 points (recruiting points). These are wide enough that moderate effects
+remain possible, but the null more likely reflects limited statistical power.
+These null effects are consistent with \citet{OwensRennhoffRoach2025} and
+\citet{PittsEvans2025}, which find only marginal effects of federal NIL on
+competitive balance. However, my results suggest that the average effect masks
+heterogeneity driven by varying NIL regulations across states, which prior
+studies using federal NIL as treatment could not detect. CS ATT is used as
+baseline instead of TWFE estimates because CS ATT estimates group-time ATT and
+aggregates them in a way that avoids contaminated comparisons. The control group
+decomposition in \Cref{tab:staggered_did} supports the decision to not use TWFE,
+as the estimates for different control groups are of opposite signs. When this
+happens, the aggregate estimate averages out the results, which can mask the
+heterogeneity across cohorts.
+
+The estimates from the interaction specification in \Cref{tab:heterogeneous} are
+descriptive due to potential TWFE bias. The negative coefficients for the
+interaction between state NIL and the low peer-exposure group
+(\Cref{tab:heterogeneous}, Panel B) indicate that a team is worse off under
+state NIL regulation if the majority of its competitors are not exposed to the
+law. This is reasonable, since the majority of teams in the conference
+(competitors) do not face any restrictions in offering NIL deals to students.
+Meanwhile, the team has to follow the guidelines from the state, which limits
+the set of offers it can give to a new recruit. For example, while the
+competitors facilitate higher-paid gambling-related sponsorships, the team might
+not be able to do it due to gambling-related state NIL restrictions. Likewise, a
+team is impacted negatively in recruiting when it is not under state NIL
+regulation, but most of its conference members are. This is counter-intuitive,
+as I would expect the team to gain a competitive advantage in recruiting due to
+fewer restrictions in NIL deals it can offer to athletes. One plausible
+mechanism is that when conference exposure to state NIL regulations is high, the
+conference as a whole becomes less attractive to the athletes, which would
+impact the team's recruiting prospects as well. Similarly, I find that the
+effect on win percentage is mostly offset when a team is under state NIL
+regulation, and the majority of the competing teams are as well. This is
+reasonable as the teams face a similar set of restrictions in recruiting talent,
+which would lead to recruiting and performance being as before state NIL
+regulations. This suggests regulation parity is the key determinant of
+competitive outcomes.
+
+\Cref{tab:placebo} and \Cref{fig:event_study} show that pre-trend coefficients
+for outcome variables, except for high-star share, are not statistically
+significant. One possible explanation for high-star share being significant is
+an anticipation effect, where teams recruited differently in the year before the
+NIL regulations took effect. Similarly, the post-treatment coefficients are also
+not significant, which is consistent with my baseline findings in
+\Cref{tab:team_main}. The current data for the post-NIL period is only available
+until 2024, which reduces statistical power to detect treatment effects.
+
+\Cref{tab:conference} shows the estimates of NIL Law Share, which is the
+fraction of teams in the conference exposed to state-level NIL regulation. As
+NIL Law Share increases, the win concentration among top teams increases
+significantly, as indicated by conference win percentage. However, there is no
+impact on the win percentage dispersion among teams in the conference based on
+non-significant estimates for Noll--Scully ratio. The increasing win percentage
+concentration as more teams in the conference are exposed to state NIL law is
+possible because there is asymmetric competition against a few teams who are not
+state NIL regulated. These teams can use this asymmetric regulation as a
+competitive advantage to offer better NIL deals to recruits, which would in turn
+improve recruiting and performance outcomes. The estimates are positive and
+significant for win percentage HHI but insignificant estimates for Noll--Scully.
+This suggests that state NIL regulations primarily affect concentration at the
+top of the within-conference distribution (measured by HHI), rather than
+shifting the overall dispersion of outcomes (measured by Noll--Scully). 
+
+There are useful policy implications of my findings. The regulatory asymmetry
+problem among competing teams suggests that who has authority over NIL
+regulation matters more than what the regulations are. The level of authority
+that implements these regulations should match the level at which the
+competition occurs. In the current scenario, state-level regulation is
+structurally mismatched when the competition occurs at conference level. 
+Similarly, based
+on results in \Cref{tab:heterogeneous} Panel B, I hypothesize that state NIL
+exposure to conferences could impact conference attractiveness, a shared asset
+among conference members. So, the NIL regulations should be at conference level
+for efficiency, if not just parity. My paper's findings also apply to a
+class of problems where market competition is across jurisdictions, but the
+regulation firms face is local. This includes examples like local data privacy
+laws and local environment laws for firms
+competing in national or international product markets. My framework that uses
+\texttt{LOO\_LawShare} and peer exposure interactions gives other researchers a
+tool to study competitive effects in such settings. More broadly, the fact that
+peer exposure shapes outcomes implies that regulatory impact assessments should
+account for peer-exposure effects, and not just own-firm effects.
+ 
+
+\section{Conclusion}
+
+This paper examines how heterogeneity in state NIL laws across states impacts
+team-level competitiveness and within-conference competitive balance in NCAA FBS
+College Football, exploiting staggered adoption of state laws from 2021 to 2024.
+The motivation for this research is that existing research in NIL focuses only
+on the interim federal NIL implementation in 2021. But in reality, there were
+state-level NIL implementations that created asymmetry in restrictions faced by
+competing teams.
+
+My analysis finds no evidence of a statistically significant effect of state NIL
+regulations on recruiting and performance outcomes. However, the results provide
+suggestive evidence that the competitive environment depends on the regulatory
+exposure of a team's competitors relative to the team's exposure. In particular,
+the findings suggest that when the team is exposed to state NIL law but the
+majority of its competitors are not, the team's recruiting and performance
+outcomes decline. When the team is not exposed to state NIL law but the majority
+of its competitors are, the team faces a negative effect on recruiting.
+Similarly, when the team is exposed to state NIL law and the majority of its
+competitors are as well, the effect is offset, and the competitive equilibrium
+is maintained as before. The conference-level results suggest that win
+concentration among top teams increases as more teams in the conference are
+exposed to state NIL regulations. These findings should however be interpreted
+as descriptive, and not causal, because of the high standard errors.
+
+There are a few limitations to my research. The sample period consists of only
+four years for data post-NIL. The recruitment pipeline for teams takes years to
+develop, which might not be captured in this short time-frame. Similarly, the
+introduction of the transfer portal in 2022 coincides with NIL implementation,
+which makes it difficult to isolate the effect of NIL during empirical studies.
+The state NIL law can also be endogenous, since the NIL regulation changes could
+be influenced by the presence of prominent football teams in the state. Another
+issue is the conference realignment in 2024 when PAC-12 was dissolved. This
+introduces changes that affect measures of competitive balance at the conference
+level.
+
+Future work with richer data and stronger identification strategies could help
+further clarify the mechanisms of state NIL regulations. Similarly, classifying
+the NIL state regulations by levels of restrictiveness would allow a better
+understanding of how regulation intensity impacts team competitiveness and
+conference competitive balance. This paper extends the existing literature in
+sports economics by focusing beyond a federal-level regulation to understanding
+how heterogeneous regulation among competitors impacts team competition and
+group competitive balance. The competitive harm suggested in this paper arises
+from asymmetric restrictions faced in the labor market among competing firms. One
+policy implication based on my findings is that NIL regulations
+should be implemented at the conference level, as it could reduce
+within-conference regulatory asymmetry. My research framework on peer exposure
+can also be applied to adjacent research work in competitive markets,
+where competing firms face asymmetric regulations.
+
+I conclude that isolating the effect of a regulation on a single firm can be
+misleading when the firm is competing in a market with asymmetric regulations,
+and the competitive effect of the regulation is inherently relational.
+
+\newpage
+\bibliographystyle{chicago}
+\bibliography{references}
+
+\end{document}

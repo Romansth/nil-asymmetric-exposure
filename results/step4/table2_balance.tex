@@ -1,0 +1,34 @@
+\begin{table}[htbp]
+\centering
+\caption{Pre-Treatment Balance Across Adoption Cohorts}
+\label{tab:balance}
+\small
+\begin{threeparttable}
+\begin{adjustbox}{max totalsize={\textwidth}{0.90\textheight},center}
+\begin{tabular}{lccccc}
+\toprule
+ & Early (2021) & Late (2022+) & Never Treated & $F$-test $p$ & Max $|\Delta|$ \\
+\midrule
+Point Differential & 0.917 & 1.581 & 2.727 & 0.590 & 0.159 \\
+ & (12.296) & (9.983) & (10.383) &  &  \\[3pt]
+Win \% & 0.506 & 0.522 & 0.553 & 0.422 & 0.208 \\
+ & (0.237) & (0.214) & (0.211) &  &  \\[3pt]
+Recruiting Points & 188.994 & 178.933 & 182.927 & 0.191 & 0.199 \\
+ & (56.426) & (44.204) & (34.784) &  &  \\[3pt]
+Avg.\ Recruit Rating & 84.670 & 83.983 & 84.411 & 0.295 & 0.172 \\
+ & (4.357) & (3.571) & (2.968) &  &  \\[3pt]
+High-Star Share & 0.176 & 0.111 & 0.089 & 0.010 & 0.387$^{\dagger}$ \\
+ & (0.270) & (0.180) & (0.163) &  &  \\[3pt]
+\midrule
+Teams & 66 & 46 & 16 &  &  \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item[] \begin{minipage}[t]{0.97\textwidth}
+\textit{Notes:} Pre-treatment means (2018--2020) by adoption cohort. Standard deviations in parentheses. $F$-test $p$-value tests equality of means across cohorts. Max $|\Delta|$ is the largest pairwise normalized difference; $^{\dagger}$ flags imbalance exceeding conventional thresholds.
+\end{minipage}
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

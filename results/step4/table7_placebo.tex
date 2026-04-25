@@ -1,0 +1,31 @@
+\begin{table}[htbp]
+\centering
+\caption{Placebo Test: Falsified Treatment Timing}
+\label{tab:placebo}
+\small
+\begin{threeparttable}
+\begin{adjustbox}{max totalsize={\textwidth}{0.90\textheight},center}
+\begin{tabular}{lcccc}
+\toprule
+ & (1) & (2) & (3) & (4) \\
+ & Point Differential & Win \% & Recruiting Points & High-Star Share \\
+\midrule
+Placebo NIL Law & $1.165$ & $0.011$ & $-1.058$ & $-0.021$ \\
+ & $(1.656)$ & $(0.034)$ & $(3.217)$ & $(0.017)$ \\[6pt]
+\midrule
+Team FE & Yes & Yes & Yes & Yes \\
+Year FE & Yes & Yes & Yes & Yes \\
+Cluster & State & State & State & State \\
+Sample & 2018--2020 & 2018--2020 & 2018--2020 & 2018--2020\\
+Observations & 380 & 380 & 382 & 382 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item[] \begin{minipage}[t]{0.97\textwidth}
+\textit{Notes:} Placebo test shifting treatment two years before actual adoption; sample restricted to 2018--2020. Standard errors clustered at the state level. $^{*}p < 0.10$, $^{**}p < 0.05$, $^{***}p < 0.01$.
+\end{minipage}
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

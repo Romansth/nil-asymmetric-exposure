@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\caption{Goodman-Bacon Decomposition of TWFE Estimator}
+\label{tab:staggered_did}
+\small
+\begin{threeparttable}
+\begin{adjustbox}{max totalsize={\textwidth}{0.90\textheight},center}
+\begin{tabular}{lcccc}
+\toprule
+Comparison Type & Weight & Avg.\ 2$\times$2 DiD & $N$ Pairs & $N$ Teams \\
+\midrule
+Treated vs. Never & 0.282 & 1.410 & 4 & 184 \\
+Early vs. Late & 0.718 & -0.811 & 6 & 348 \\
+\midrule
+\textbf{Overall TWFE} & \textbf{1.000} & \textbf{-0.354} & & \\
+Weighted avg.\ of 2$\times$2 & 1.000 & -0.184 & & \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item[] \begin{minipage}[t]{0.97\textwidth}
+\textit{Notes:} Goodman-Bacon decomposition of the TWFE estimator for point differential. Each row reports a 2$\times$2 DiD comparison type and its weight in the aggregate estimate.
+\end{minipage}
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

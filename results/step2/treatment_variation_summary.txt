@@ -1,0 +1,16 @@
+States with NIL law (in panel): 31
+States without NIL law (in panel): 10
+Teams ever treated: 116 / 133
+Treatment switches (team-level 0↔1): 117
+Observations with StateLawActive=1: 360 / 904
+Observations with Amended=1: 111 / 904
+Permissiveness distribution: {0: 544, 1: 249, 2: 111}
+
+Treated by year:
+  2018: 0 teams (0.0%)
+  2019: 0 teams (0.0%)
+  2020: 0 teams (0.0%)
+  2021: 66 teams (51.6%)
+  2022: 85 teams (65.9%)
+  2023: 98 teams (74.2%)
+  2024: 111 teams (83.5%)

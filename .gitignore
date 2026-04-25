@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.synctex.gz
+*.toc
+*.bcf
+*.run.xml
+*.nav
+*.snm
+*.vrb
+
+# Claude / agent state
+.claude/
+
+# Local working drafts (not part of the published replication package)
+coarse-output/
+new_plan.md
+redesignplan.md
+claude.md
+claude_code.md
+
+# Licensed data — not redistributable; available upon request (see README)
+data/raw/*
+data/processed/*
+data/intermediate/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/intermediate/.gitkeep

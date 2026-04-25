@@ -1,0 +1,66 @@
+treatment_status,outcome,year,mean
+Control,pts_diff,2018,1.9858267716535432
+Control,pts_diff,2019,1.9692913385826774
+Control,pts_diff,2020,0.1753968253968254
+Control,pts_diff,2021,2.3682539682539687
+Control,pts_diff,2022,2.68936170212766
+Control,pts_diff,2023,2.2027777777777775
+Control,pts_diff,2024,4.495833333333333
+Control,win_loss_pct,2018,0.5251574803149606
+Control,win_loss_pct,2019,0.5280629921259842
+Control,win_loss_pct,2020,0.49912698412698414
+Control,win_loss_pct,2021,0.5433809523809523
+Control,win_loss_pct,2022,0.5532127659574468
+Control,win_loss_pct,2023,0.5365
+Control,win_loss_pct,2024,0.5514166666666667
+Control,points,2018,180.20456692913385
+Control,points,2019,186.0629133858268
+Control,points,2020,187.6578125
+Control,points,2021,177.1547619047619
+Control,points,2022,166.26787234042553
+Control,points,2023,172.26194444444445
+Control,points,2024,182.83291666666665
+Control,avg_rating,2018,83.86102362204724
+Control,avg_rating,2019,84.48661417322835
+Control,avg_rating,2020,84.827578125
+Control,avg_rating,2021,85.06253968253968
+Control,avg_rating,2022,85.16531914893616
+Control,avg_rating,2023,85.68277777777777
+Control,avg_rating,2024,85.75458333333334
+Control,high_star_share,2018,0.13564485799618115
+Control,high_star_share,2019,0.1467083871176456
+Control,high_star_share,2020,0.14289544180239974
+Control,high_star_share,2021,0.11836139559175836
+Control,high_star_share,2022,0.12414232764907092
+Control,high_star_share,2023,0.11648685855207594
+Control,high_star_share,2024,0.1588324780289266
+Asymmetric (Disadvantaged),pts_diff,2021,2.063636363636363
+Asymmetric (Disadvantaged),pts_diff,2022,6.540000000000001
+Asymmetric (Disadvantaged),win_loss_pct,2021,0.4948636363636364
+Asymmetric (Disadvantaged),win_loss_pct,2022,0.5446
+Asymmetric (Disadvantaged),points,2021,203.27636363636364
+Asymmetric (Disadvantaged),points,2022,232.49200000000002
+Asymmetric (Disadvantaged),avg_rating,2021,87.18454545454546
+Asymmetric (Disadvantaged),avg_rating,2022,88.928
+Asymmetric (Disadvantaged),high_star_share,2021,0.2763724559903386
+Asymmetric (Disadvantaged),high_star_share,2022,0.35960574513206095
+Symmetric (Protected),pts_diff,2021,0.9325581395348834
+Symmetric (Protected),pts_diff,2022,1.0337662337662339
+Symmetric (Protected),pts_diff,2023,1.590625
+Symmetric (Protected),pts_diff,2024,1.2211009174311926
+Symmetric (Protected),win_loss_pct,2021,0.5095581395348837
+Symmetric (Protected),win_loss_pct,2022,0.5044805194805194
+Symmetric (Protected),win_loss_pct,2023,0.5196145833333333
+Symmetric (Protected),win_loss_pct,2024,0.517954128440367
+Symmetric (Protected),points,2021,170.00348837209305
+Symmetric (Protected),points,2022,170.16181818181818
+Symmetric (Protected),points,2023,179.3146875
+Symmetric (Protected),points,2024,183.62211009174314
+Symmetric (Protected),avg_rating,2021,84.64767441860465
+Symmetric (Protected),avg_rating,2022,85.64311688311689
+Symmetric (Protected),avg_rating,2023,85.76677083333334
+Symmetric (Protected),avg_rating,2024,85.87522935779816
+Symmetric (Protected),high_star_share,2021,0.12273592027540256
+Symmetric (Protected),high_star_share,2022,0.1590399044552039
+Symmetric (Protected),high_star_share,2023,0.16237054649266933
+Symmetric (Protected),high_star_share,2024,0.16097250495066182

@@ -1,0 +1,53 @@
+\begin{table}[htbp]
+\centering
+\caption{Robustness Checks}
+\label{tab:robustness}
+\small
+\begin{threeparttable}
+\begin{adjustbox}{max totalsize={\textwidth}{0.90\textheight},center}
+\begin{tabular}{lcccc}
+\toprule
+\multicolumn{5}{l}{\textit{Panel A: Team-Level --- Callaway \& Sant'Anna Overall ATT}} \\[3pt]
+ & (1) & (2) & (3) & (4) \\
+ & Base & No COVID & Not-yet-treated & Anticipation=1 \\
+\midrule
+\textit{Dep.\ var.: Point Differential} \\[2pt]
+CS ATT & $0.836$ & $-0.311$ & $0.836$ & $-0.245$ \\
+ & $(2.011)$ & $(1.703)$ & $(1.985)$ & $(2.009)$ \\
+Observations & 902 & 776 & 902 & 902 \\[6pt]
+\textit{Dep.\ var.: Win \%} \\[2pt]
+CS ATT & $0.014$ & $-0.001$ & $0.014$ & $-0.014$ \\
+ & $(0.038)$ & $(0.033)$ & $(0.036)$ & $(0.039)$ \\
+Observations & 902 & 776 & 902 & 902 \\[6pt]
+\textit{Dep.\ var.: Recruiting Points} \\[2pt]
+CS ATT & $-3.030$ & $0.167$ & $-3.030$ & $0.388$ \\
+ & $(4.681)$ & $(4.443)$ & $(4.457)$ & $(5.707)$ \\
+Observations & 904 & 776 & 904 & 904 \\[6pt]
+\textit{Dep.\ var.: High-Star Share} \\[2pt]
+CS ATT & $-0.013$ & $0.014$ & $-0.013$ & $0.021$ \\
+ & $(0.013)$ & $(0.014)$ & $(0.012)$ & $(0.016)$ \\
+Observations & 904 & 776 & 904 & 904 \\[6pt]
+\midrule
+\midrule
+\multicolumn{5}{l}{\textit{Panel B: Conference-Level --- NIL Law Share}} \\[3pt]
+ & Base & No COVID & Min 6 teams &  \\
+\midrule
+\textit{Dep.\ var.: HHI (Conf.\ Win\%)} \\[2pt]
+NIL Law Share & $338.157^{*}$ & $377.957^{**}$ & $338.157^{*}$ &  \\
+ & $(180.516)$ & $(186.051)$ & $(180.516)$ &  \\
+Observations & 69 & 59 & 69 &  \\[6pt]
+\textit{Dep.\ var.: Noll-Scully (Conf.\ Win\%)} \\[2pt]
+NIL Law Share & $0.283$ & $0.411$ & $0.283$ &  \\
+ & $(0.302)$ & $(0.274)$ & $(0.302)$ &  \\
+Observations & 69 & 59 & 69 &  \\[6pt]
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item[] \begin{minipage}[t]{0.97\textwidth}
+\textit{Notes:} Panel A: Callaway--Sant'Anna (2021) overall ATT; team and year fixed effects; bootstrap standard errors (999 iterations). Col.\ (1) baseline (never-treated controls); (2) excludes 2020; (3) not-yet-treated controls; (4) one period of anticipation. Panel B: coefficient on NIL Law Share from conference fixed-effects models across alternative samples. $^{*}p < 0.10$, $^{**}p < 0.05$, $^{***}p < 0.01$.
+\end{minipage}
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

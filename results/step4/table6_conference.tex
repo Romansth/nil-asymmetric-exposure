@@ -1,0 +1,33 @@
+\begin{table}[htbp]
+\centering
+\caption{NIL Law Exposure and Within-Conference Competitive Balance}
+\label{tab:conference}
+\small
+\begin{threeparttable}
+\begin{adjustbox}{max totalsize={\textwidth}{0.90\textheight},center}
+\begin{tabular}{lcc}
+\toprule
+ & (1) & (2) \\
+ & HHI (Conf.\ Win\%) & Noll-Scully (Conf.\ Win\%) \\
+\midrule
+NIL Law Share & $338.2^{*}$ & $0.283$ \\
+ & $(180.5)$ & $(0.302)$ \\[3pt]
+Asymptotic $p$-value & 0.067 & 0.354 \\
+Wild bootstrap $p$-value & 0.045 & 0.297 \\[3pt]
+\midrule
+Conference FE & Yes & Yes \\
+Year FE & Yes & Yes \\
+Cluster & Conf. & Conf. \\
+Observations & 69 & 69 \\
+Conferences & 10 & 10 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item[] \begin{minipage}[t]{0.97\textwidth}
+\textit{Notes:} Conference-year panel with conference and year fixed effects. NIL Law Share is the fraction of conference teams with an active state NIL law. Standard errors clustered at the conference level (10 clusters); wild cluster bootstrap $p$-values (Rademacher weights, 9{,}999 replications) in brackets. $^{*}p < 0.10$, $^{**}p < 0.05$, $^{***}p < 0.01$.
+\end{minipage}
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

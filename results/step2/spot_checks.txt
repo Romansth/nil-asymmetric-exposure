@@ -1,0 +1,33 @@
+Spot checks: 31/31 passed
+
+  [PASS] Alabama 2021: StateLawActive=1
+  [PASS] Alabama 2022: StateLawActive=0 (repealed)
+  [PASS] Alabama 2023: StateLawActive=0
+  [PASS] Alabama 2024: StateLawActive=0
+  [PASS] California 2021: StateLawActive=0 (eff 8/31)
+  [PASS] California 2022: StateLawActive=1
+  [PASS] Maryland 2022: StateLawActive=0
+  [PASS] Maryland 2023: StateLawActive=1 (eff 7/1/2023)
+  [PASS] Wisconsin 2018: StateLawActive=0
+  [PASS] Wisconsin 2019: StateLawActive=0
+  [PASS] Wisconsin 2020: StateLawActive=0
+  [PASS] Wisconsin 2021: StateLawActive=0
+  [PASS] Wisconsin 2022: StateLawActive=0
+  [PASS] Wisconsin 2023: StateLawActive=0
+  [PASS] Wisconsin 2024: StateLawActive=0
+  [PASS] Florida 2022: Amended=0
+  [PASS] Florida 2023: Amended=1 (amend 2/16/2023)
+  [PASS] Texas 2021: StateLawActive=1
+  [PASS] Texas 2022: Amended=0
+  [PASS] Texas 2023: Amended=1 (amend 7/1/2023)
+  [PASS] Utah 2023: StateLawActive=0
+  [PASS] Utah 2024: StateLawActive=1 (eff 5/1/2024)
+  [PASS] All pre-NIL (2018-2020): StateLawActive=0
+  [PASS] All pre-NIL (2018-2020): Amended=0
+  [PASS] All pre-NIL (2018-2020): YearsSinceLaw=0
+  [PASS] Florida 2021: YearsSinceLaw=0
+  [PASS] Florida 2022: YearsSinceLaw=1
+  [PASS] Florida 2024: YearsSinceLaw=3
+  [PASS] Florida 2021: Permissiveness=1
+  [PASS] Florida 2023: Permissiveness=2 (amended)
+  [PASS] Alabama 2022: Permissiveness=0 (repealed)

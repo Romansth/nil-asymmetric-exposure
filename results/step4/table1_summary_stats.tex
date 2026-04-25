@@ -1,0 +1,43 @@
+\begin{table}[htbp]
+\centering
+\caption{Summary Statistics}
+\label{tab:summary_stats}
+\small
+\begin{threeparttable}
+\begin{adjustbox}{max totalsize={\textwidth}{0.90\textheight},center}
+\begin{tabular}{lrcccccccc}
+\toprule
+ & & \multicolumn{3}{c}{Full Sample} & \multicolumn{2}{c}{Pre-NIL (2018--20)} & \multicolumn{2}{c}{Post-NIL (2021--24)} & \\
+\cmidrule(lr){3-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+ & $N$ & Mean & SD & Median & Mean & SD & Mean & SD & Diff.\ $p$ \\
+\midrule
+\multicolumn{10}{l}{\textit{Performance}} \\[2pt]
+\quad Point Differential & 902 & 1.631 & 10.562 & 1.900 & 1.380 & 11.282 & 1.813 & 10.012 & 0.551 \\
+\quad Win \% & 902 & 0.521 & 0.215 & 0.538 & 0.517 & 0.226 & 0.524 & 0.206 & 0.662 \\
+\quad Points/Game & 902 & 28.462 & 6.716 & 28.500 & 29.072 & 7.046 & 28.017 & 6.436 & 0.022 \\
+\quad Opp.\ Points/Game & 902 & 26.831 & 6.392 & 26.650 & 27.692 & 6.847 & 26.204 & 5.969 & 0.001 \\
+\\[-6pt]
+\multicolumn{10}{l}{\textit{Recruitment}} \\[2pt]
+\quad Recruiting Points & 904 & 180.727 & 54.410 & 175.720 & 184.650 & 50.097 & 177.856 & 57.238 & 0.058 \\
+\quad Total Commits & 904 & 22.110 & 6.010 & 22.000 & 23.822 & 5.412 & 20.856 & 6.120 & 0.000 \\
+\quad Avg.\ Recruit Rating & 904 & 85.103 & 3.636 & 84.765 & 84.393 & 3.939 & 85.624 & 3.305 & 0.000 \\
+\quad High-Star Share & 904 & 0.148 & 0.237 & 0.000 & 0.142 & 0.232 & 0.153 & 0.241 & 0.482 \\
+\\[-6pt]
+\multicolumn{10}{l}{\textit{Treatment}} \\[2pt]
+\quad State NIL Law & 904 & 0.398 & 0.490 & 0.000 & 0.000 & 0.000 & 0.690 & 0.463 & 0.000 \\
+\quad Years Since Law & 904 & 0.512 & 0.932 & 0.000 & 0.000 & 0.000 & 0.887 & 1.082 & 0.000 \\
+\\[-6pt]
+\midrule
+Observations & \multicolumn{3}{c}{904} & & \multicolumn{2}{c}{382} & \multicolumn{2}{c}{522} & \\
+Teams & \multicolumn{3}{c}{133} & & \multicolumn{2}{c}{128} & \multicolumn{2}{c}{133} & \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item[] \begin{minipage}[t]{0.97\textwidth}
+\textit{Notes:} NCAA FBS teams, 2018--2024. Pre-NIL: 2018--2020; post-NIL: 2021--2024. Diff.\ $p$ is the Welch $t$-test $p$-value for equality of period means. Point differential is points scored minus points allowed per game; high-star share is the fraction of 4- or 5-star recruits.
+\end{minipage}
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

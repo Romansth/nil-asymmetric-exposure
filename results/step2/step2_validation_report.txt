@@ -1,0 +1,125 @@
+========================================================================
+STEP 2: NIL TREATMENT VARIABLE CONSTRUCTION
+========================================================================
+
+Loaded panel: 904 rows, 39 columns
+  Teams: 133
+  Years: [np.int64(2018), np.int64(2019), np.int64(2020), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024)]
+  States: 41
+
+Panel states with NIL laws (31): AL, AR, AZ, CA, CO, CT, FL, GA, IL, KY, LA, MD, MI, MN, MO, MS, NC, NE, NM, NV, NY, OH, OK, OR, PA, SC, TN, TX, UT, VA, WA
+Panel states without NIL laws (10): HI, IA, ID, IN, KS, MA, NJ, WI, WV, WY
+
+All panel states found in NIL law database
+
+========================================================================
+CONSTRUCTING TREATMENT VARIABLES
+========================================================================
+
+Computing team-level treatment variables...
+  StateLawActive: 360 / 904 obs treated (39.8%)
+  Amended: 111 obs (12.3%)
+  YearsSinceLaw: range [0, 3]
+  Permissiveness distribution: {0: 544, 1: 249, 2: 111}
+
+Computing conference-level treatment variables...
+  LawShare: mean=0.398, range [0.000, 1.000]
+  LawShare_rev: 904 non-null values
+
+Computing interaction terms...
+  StateLaw_x_logrev: 750 non-null
+  Amended_x_logrev: 750 non-null
+
+========================================================================
+SAVING OUTPUTS
+========================================================================
+
+Saved state law database: /Users/roman/Documents/VassarClasses/Thesis/final_draft/data/processed/state_nil_laws.csv (51 states)
+Saved treatment panel: /Users/roman/Documents/VassarClasses/Thesis/final_draft/data/processed/step2_panel_with_treatment.csv (904 rows, 47 cols)
+New columns added: ['StateLawActive', 'Amended', 'YearsSinceLaw', 'Permissiveness', 'LawShare', 'LawShare_rev', 'StateLaw_x_logrev', 'Amended_x_logrev']
+
+========================================================================
+VALIDATION & DIAGNOSTICS
+========================================================================
+
+Treatment by year:
+      n_obs  n_treated  frac_treated  n_amended  frac_amended  mean_years_since  mean_permissiveness
+year                                                                                                
+2018    127          0         0.000          0         0.000             0.000                0.000
+2019    127          0         0.000          0         0.000             0.000                0.000
+2020    128          0         0.000          0         0.000             0.000                0.000
+2021    128         66         0.516          0         0.000             0.000                0.516
+2022    129         85         0.659          7         0.054             0.481                0.713
+2023    132         98         0.742         46         0.348             1.136                1.091
+2024    133        111         0.835         58         0.436             1.887                1.271
+
+Treatment by state saved (41 states)
+Conference-year treatment saved (77 rows)
+
+--- SPOT CHECKS ---
+  [PASS] Alabama 2021: StateLawActive=1
+  [PASS] Alabama 2022: StateLawActive=0 (repealed)
+  [PASS] Alabama 2023: StateLawActive=0
+  [PASS] Alabama 2024: StateLawActive=0
+  [PASS] California 2021: StateLawActive=0 (eff 8/31)
+  [PASS] California 2022: StateLawActive=1
+  [PASS] Maryland 2022: StateLawActive=0
+  [PASS] Maryland 2023: StateLawActive=1 (eff 7/1/2023)
+  [PASS] Wisconsin 2018: StateLawActive=0
+  [PASS] Wisconsin 2019: StateLawActive=0
+  [PASS] Wisconsin 2020: StateLawActive=0
+  [PASS] Wisconsin 2021: StateLawActive=0
+  [PASS] Wisconsin 2022: StateLawActive=0
+  [PASS] Wisconsin 2023: StateLawActive=0
+  [PASS] Wisconsin 2024: StateLawActive=0
+  [PASS] Florida 2022: Amended=0
+  [PASS] Florida 2023: Amended=1 (amend 2/16/2023)
+  [PASS] Texas 2021: StateLawActive=1
+  [PASS] Texas 2022: Amended=0
+  [PASS] Texas 2023: Amended=1 (amend 7/1/2023)
+  [PASS] Utah 2023: StateLawActive=0
+  [PASS] Utah 2024: StateLawActive=1 (eff 5/1/2024)
+  [PASS] All pre-NIL (2018-2020): StateLawActive=0
+  [PASS] All pre-NIL (2018-2020): Amended=0
+  [PASS] All pre-NIL (2018-2020): YearsSinceLaw=0
+  [PASS] Florida 2021: YearsSinceLaw=0
+  [PASS] Florida 2022: YearsSinceLaw=1
+  [PASS] Florida 2024: YearsSinceLaw=3
+  [PASS] Florida 2021: Permissiveness=1
+  [PASS] Florida 2023: Permissiveness=2 (amended)
+  [PASS] Alabama 2022: Permissiveness=0 (repealed)
+
+Spot checks: 31/31 passed
+
+--- PRE-TREATMENT BALANCE ---
+
+Pre-treatment balance table:
+          variable  treated_mean   treated_sd  treated_n  control_mean   control_sd  control_n          diff  t_stat  p_value
+            points  1.848973e+02 5.196340e+01        334  1.829267e+02 3.478440e+01         48  1.970600e+00  0.3415   0.7336
+      win_loss_pct  5.124000e-01 2.279000e-01        332  5.527000e-01 2.109000e-01         48 -4.030000e-02 -1.2239   0.2255
+      revenue_2019  8.327501e+07 5.232697e+07        277  9.055439e+07 4.183014e+07         42 -7.279383e+06 -1.0139   0.3146
+transfers_in_count  6.856000e-01 1.317500e+00        334  8.125000e-01 1.299000e+00         48 -1.269000e-01 -0.6316   0.5300
+        avg_rating  8.439030e+01 4.063500e+00        334  8.441100e+01 2.968100e+00         48 -2.080000e-02 -0.0430   0.9658
+     total_commits  2.382340e+01 5.568200e+00        334  2.381250e+01 4.210700e+00         48  1.090000e-02  0.0160   0.9873
+
+--- TREATMENT VARIATION SUMMARY ---
+States with NIL law (in panel): 31
+States without NIL law (in panel): 10
+Teams ever treated: 116 / 133
+Treatment switches (team-level 0↔1): 117
+Observations with StateLawActive=1: 360 / 904
+Observations with Amended=1: 111 / 904
+Permissiveness distribution: {0: 544, 1: 249, 2: 111}
+
+Treated by year:
+  2018: 0 teams (0.0%)
+  2019: 0 teams (0.0%)
+  2020: 0 teams (0.0%)
+  2021: 66 teams (51.6%)
+  2022: 85 teams (65.9%)
+  2023: 98 teams (74.2%)
+  2024: 111 teams (83.5%)
+
+========================================================================
+STEP 2 COMPLETE
+========================================================================

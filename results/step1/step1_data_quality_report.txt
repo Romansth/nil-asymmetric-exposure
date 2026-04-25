@@ -1,0 +1,180 @@
+======================================================================
+PHASE 1: LOAD & CLEAN STANDINGS
+======================================================================
+Raw standings: (1645, 21)
+Dropped 123 AAC duplicate rows
+Dropped 80 Ivy League rows
+Found 4 duplicate (team, year) rows in standings — deduplicating:
+                 team  year   conference     conf_std
+554  Washington State  2024       PAC-12       Pac-12
+555      Oregon State  2024       PAC-12       Pac-12
+766  Washington State  2024  INDEPENDENT  Independent
+767      Oregon State  2024  INDEPENDENT  Independent
+Dropped PAC-12 2024 duplicates. Standings now: 918 rows
+No duplicate (team, year) in standings
+Clean standings: 918 rows, 134 teams, 11 conferences, years 2018-2024
+  win_loss_pct: 2 missing
+    ->         team  year
+       UConn  2020
+Old Dominion  2020
+  points_per_g: 2 missing
+    ->         team  year
+       UConn  2020
+Old Dominion  2020
+  opp_points_per_g: 2 missing
+    ->         team  year
+       UConn  2020
+Old Dominion  2020
+
+======================================================================
+PHASE 2: LOAD & CLEAN RECRUITMENT
+======================================================================
+Raw recruitment: (2558, 12)
+Recruitment (all): 1440 rows, 248 teams, 27 conferences
+Recruitment (FBS): 904 rows, 133 teams, 11 conferences
+No duplicate (team, year) in FBS recruitment
+
+======================================================================
+PHASE 3: LOAD & CLEAN TRANSFER PORTAL
+======================================================================
+Raw transfer portal: (11580, 11)
+Ratings parsed: 10299 valid, 1281 missing
+Portal after year filter: 7590 rows, years 2018-2024
+Portal year distribution:
+year
+2018       6
+2019      52
+2020     332
+2021    1075
+2022    1404
+2023    1810
+2024    2911
+Portal aggregated: 1187 team-year rows
+
+======================================================================
+PHASE 4: LOAD & CLEAN REVENUE
+======================================================================
+Raw revenue: (1687, 8)
+Revenue columns: ['Data', 'IPEDS ID', 'Year', 'NCAA Subdivision', 'FBS Conference', 'Total Expenses', 'Total Revenues', 'Total Football Spending']
+FBS revenue rows: 784, 112 unique schools
+2019 revenue cross-section: 112 schools
+Revenue matched: 112/112
+
+======================================================================
+PHASE 5: MERGE INTO PANEL
+======================================================================
+Backbone (FBS recruitment): 904 rows, 133 teams
+
+Standings merge: 902/904 matched (99.8%)
+Teams missing standings (2):
+  Old Dominion: [2020]
+  UConn: [2020]
+
+Portal merge: 699/904 have transfer activity
+
+Revenue merge: 108/133 teams have 2019 revenue
+  Private schools (no IPEDS filing): ['BYU', 'Baylor', 'Boston College', 'Duke', 'Liberty', 'Miami', 'Northwestern', 'Notre Dame', 'Rice', 'SMU', 'Stanford', 'Syracuse', 'TCU', 'Tulane', 'Tulsa', 'USC', 'Vanderbilt', 'Wake Forest']
+  Not in revenue map: []
+  In map but NaN revenue in 2019: ['Army', 'Jacksonville State', 'James Madison', 'Kennesaw State', 'Pittsburgh', 'Sam Houston', 'Temple']
+
+======================================================================
+PHASE 6: DERIVE VARIABLES
+======================================================================
+All 133 teams have state mappings
+Derived variables added: pts_diff, post_nil_era, covid_season, log_revenue_2019, has_revenue, net_transfers, state
+
+======================================================================
+PHASE 7: VALIDATION & DIAGNOSTICS
+======================================================================
+Panel dimensions: 904 rows × 39 columns
+Teams: 133
+Conferences: 11
+Years: 2018-2024
+States: 41
+Unique (team, year)
+Balanced teams (all 7 years): 127/133
+Unbalanced teams:
+  Jacksonville State: 2 years
+  James Madison: 2 years
+  Kennesaw State: 1 years
+  Sam Houston: 2 years
+  Southern Miss: 3 years
+  UConn: 5 years
+
+Variable completeness:
+Column                         Non-null  Missing  % Missing
+------------------------------------------------------------
+team                                904        0       0.0%
+year                                904        0       0.0%
+conference                          904        0       0.0%
+rank                                904        0       0.0%
+total_commits                       904        0       0.0%
+avg_rating                          904        0       0.0%
+points                              904        0       0.0%
+5stars                              904        0       0.0%
+4stars                              904        0       0.0%
+3stars                              904        0       0.0%
+wins                                904        0       0.0%
+losses                              904        0       0.0%
+win_loss_pct                        902        2       0.2%
+wins_conf                           873       31       3.4%
+losses_conf                         873       31       3.4%
+win_loss_pct_conf                   869       35       3.9%
+points_per_g                        902        2       0.2%
+opp_points_per_g                    902        2       0.2%
+srs                                 902        2       0.2%
+sos                                 902        2       0.2%
+rank_pre                            175      729      80.6%
+rank_min                            341      563      62.3%
+rank_final                          175      729      80.6%
+transfers_out_count                 904        0       0.0%
+transfers_out_avg_rating            643      261      28.9%
+transfers_out_rated_count           904        0       0.0%
+transfers_in_count                  904        0       0.0%
+transfers_in_avg_rating             622      282      31.2%
+transfers_in_rated_count            904        0       0.0%
+revenue_2019                        750      154      17.0%
+football_spending_2019              750      154      17.0%
+pts_diff                            902        2       0.2%
+post_nil_era                        904        0       0.0%
+covid_season                        904        0       0.0%
+log_revenue_2019                    750      154      17.0%
+has_revenue                         904        0       0.0%
+net_transfers                       904        0       0.0%
+net_transfer_rating_diff            578      326      36.1%
+state                               904        0       0.0%
+
+Teams per conference per year:
+year         2018  2019  2020  2021  2022  2023  2024
+conference                                           
+AAC            11    11    11    11    11    14    13
+ACC            14    14    14    14    14    14    17
+Big 12         10    10    10    10    10    14    16
+Big Ten        14    14    14    14    14    14    18
+C-USA          13    13    13    13    11     9    10
+Independent     5     5     6     6     6     3     3
+MAC            12    12    12    12    12    12    12
+MWC            12    12    12    12    12    12    12
+Pac-12         12    12    12    12    12    12     2
+SEC            14    14    14    14    14    14    16
+Sun Belt       10    10    10    10    13    14    14
+
+WARNING: Small conference-year cells (< 4 teams):
+  Independent 2023: 3 teams
+  Independent 2024: 3 teams
+  Pac-12 2024: 2 teams
+
+--- Comparison with Previous Dataset ---
+Previous: 876 obs, 138 teams, 11 conferences, 2018-2024
+New:      904 obs, 133 teams, 11 conferences, 2018-2024
+
+Key variable means by post_nil_era:
+               points  avg_rating  total_commits  win_loss_pct  pts_diff  transfers_in_count  transfers_out_count
+post_nil_era                                                                                                     
+0             184.650      84.393         23.822         0.517     1.380               0.702                0.921
+1             177.856      85.624         20.856         0.524     1.813              10.218               12.002
+
+======================================================================
+PHASE 8: WRITE OUTPUTS
+======================================================================
+Wrote: /Users/roman/Documents/VassarClasses/Thesis/final_draft/data/processed/step1_panel_merged.csv
