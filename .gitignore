@@ -40,15 +40,8 @@ Thumbs.db
 *.snm
 *.vrb
 
-# Claude / agent state
-.claude/
-
-# Local working drafts (not part of the published replication package)
 coarse-output/
-new_plan.md
-redesignplan.md
-claude.md
-claude_code.md
+
 
 # Licensed data — not redistributable; available upon request (see README)
 data/raw/*
